@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mappa Concettuale Spagna - Fedele all'Originale</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+        
+        body {
+            background-color: #f3f4f6;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .map-container {
+            position: relative;
+            width: 1000px;
+            height: 800px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Nodo Centrale */
+        .central-node {
+            background: #1e293b;
+            color: white;
+            padding: 20px 30px;
+            border-radius: 12px;
+            font-weight: 800;
+            text-align: center;
+            width: 280px;
+            z-index: 100;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border: 2px solid #334155;
+            text-transform: uppercase;
+            font-size: 1.1rem;
+        }
+
+        /* Rami Principali */
+        .branch {
+            position: absolute;
+            width: 300px;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            z-index: 50;
+            border-left: 6px solid;
+        }
+
+        .branch h2 {
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .content-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            color: #334155;
+            line-height: 1.4;
+        }
+
+        /* Posizionamento Specifico (Stile Algor) */
+        .branch-storia { top: 50px; left: 20px; border-left-color: #f97316; }
+        .branch-geografia { top: 50px; right: 20px; border-left-color: #22c55e; }
+        .branch-metodo { bottom: 80px; left: 20px; border-left-color: #a855f7; }
+        .branch-cultura { bottom: 80px; right: 20px; border-left-color: #3b82f6; }
+
+        /* SVG per le Frecce */
+        .lines-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Responsive Mobile */
+        @media (max-width: 1024px) {
+            .map-container { height: auto; flex-direction: column; width: 95%; padding: 20px; }
+            .central-node, .branch { position: static; width: 100%; margin: 10px 0; }
+            .lines-container { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="map-container">
+        <!-- SVG Frecce di collegamento -->
+        <svg class="lines-container">
+            <defs>
+                <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                    <polygon points="0 0, 10 3.5, 0 7" fill="#94a3b8" />
+                </marker>
+            </defs>
+            <!-- Frecce dal centro ai rami -->
+            <line x1="50%" y1="50%" x2="25%" y2="25%" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrowhead)" />
+            <line x1="50%" y1="50%" x2="75%" y2="25%" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrowhead)" />
+            <line x1="50%" y1="50%" x2="25%" y2="75%" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrowhead)" />
+            <line x1="50%" y1="50%" x2="75%" y2="75%" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrowhead)" />
+        </svg>
+
+        <!-- Titolo Centrale -->
+        <div class="central-node">
+            La Spagna: Storia, Geografia e Influenze Culturali
+        </div>
+
+        <!-- 1. Storia -->
+        <div class="branch branch-storia">
+            <h2 style="color: #ea580c;">1. Storia della Spagna</h2>
+            <div class="content-box">
+                <strong>Dominazione Araba (Al-Andalus):</strong> Durata circa 800 anni, terminata nel 1492.
+            </div>
+            <div class="content-box">
+                <strong>Influenza culturale:</strong> Lingua (prefisso "al-", ojalá) e architettura moresca.
+            </div>
+            <div class="content-box">
+                <strong>Guerra Civile (1936-1939):</strong> Conflitto tra fazioni fasciste e di sinistra.
+            </div>
+            <div class="content-box">
+                <strong>Regime di Franco:</strong> Dittatura fino al 1975 e isolamento internazionale.
+            </div>
+        </div>
+
+        <!-- 2. Geografia -->
+        <div class="branch branch-geografia">
+            <h2 style="color: #16a34a;">2. Geografia della Penisola</h2>
+            <div class="content-box">
+                <strong>Penisola Iberica:</strong> Spagna, Portogallo, Andorra e Gibilterra (forma a quadrilatero).
+            </div>
+            <div class="content-box">
+                <strong>Confini:</strong> I Pirenei a Nord-Est sono l'unico confine terrestre naturale.
+            </div>
+            <div class="content-box">
+                <strong>Rilievo:</strong> La Meseta è un altopiano centrale con altezza media di 600m.
+            </div>
+            <div class="content-box">
+                <strong>Idrografia:</strong> Fiumi principali: Tago, Duero ed Ebro.
+            </div>
+            <div class="content-box">
+                <strong>Isole:</strong> Baleari (Mediterraneo) e Canarie (Atlantico).
+            </div>
+        </div>
+
+        <!-- 3. Metodo di Studio -->
+        <div class="branch branch-metodo">
+            <h2 style="color: #9333ea;">3. Metodo di Studio</h2>
+            <div class="content-box">
+                <strong>Metodo dei 4 Quadranti:</strong> Dividere la cartina con linee incidenti per analizzare i settori.
+            </div>
+            <div class="content-box">
+                <strong>Punti Cardinali:</strong> Fondamentali per localizzare montagne e coste con precisione.
+            </div>
+        </div>
+
+        <!-- 4. Riferimenti Culturali -->
+        <div class="branch branch-cultura">
+            <h2 style="color: #2563eb;">4. Riferimenti Culturali</h2>
+            <div class="content-box">
+                <strong>Dante Alighieri:</strong> Ulisse supera le Colonne d'Ercole (Gibilterra) nell'Inferno.
+            </div>
+            <div class="content-box">
+                <strong>Letteratura Moderna:</strong> "L'ombra del vento" descrive la repressione del dopoguerra.
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
